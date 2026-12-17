@@ -16,4 +16,10 @@ Base: agente@441c7eeb18f5cbd46720e36d6341377ae67b3b2b. Fecha: 2026-12-17. Actual
 | CD-P010 | Media | Limitación de integración | domain/src/child-inventory.ts | Inventario cerrado de repos hijos, Cerebro-Digital ausente; determinar si requiere instalación o solo contenido declarativo | Abierto |
 | CD-P011 | Alta | Riesgo operativo | admin-tenants.ts:141–173; capability-installations.ts | Alta tenant no aprovisiona membresías ni grants; certificar secuencia sin afectar otros tenants | Abierto |
 
+| CD-P012 | Alta | Defecto estático | engine/sop-executor.ts:1125–1133,1179–1180; execution/tool-executors.ts:182–192 | Recorte silencioso de contexto y salida a 20.000 caracteres; presupuestos explícitos, segmentación y rechazo de JSON parcial | Abierto |
+| CD-P013 | Media | Limitación | engine/sop-executor.ts:1140–1150 | System prompt fijo de Marcos en generación SOP; resolver prompt autorizado versionado según función | Abierto |
+| CD-P014 | Alta | Riesgo estático | engine/sop-executor.ts:1107; execution/tool-executors.ts:188 | Fallo al resolver configuración tenant degradado a undefined; verificar política de fallback, no enviar datos a proveedor no autorizado | Abierto |
+| CD-P015 | Alta | Riesgo estático | execution/tool-executors.ts:186–192 | Prefijo idem no demuestra deduplicación del proveedor; certificar claims y coste ante reanudación | Abierto |
+| CD-P016 | Media | Limitación | threads-routes.ts:208 | Tope 1000 mensajes nativos; no reutilizar como archivo de conversaciones externas extensas | Abierto |
+
 Referencias: docs/auditoria/MT01-tenant.md, MT02-ingesta-drive.md, MT03-extraccion-segmentacion.md y MT04-sops-gobernados.md. No se han ejecutado pruebas ni modificado el padre.
