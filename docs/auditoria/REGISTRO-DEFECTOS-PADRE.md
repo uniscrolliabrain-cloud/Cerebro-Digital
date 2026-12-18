@@ -28,4 +28,9 @@ Base: agente@441c7eeb18f5cbd46720e36d6341377ae67b3b2b. Fecha: 2026-12-17. Actual
 
 | CD-P020 | Alta | Limitación | apps/server/src/code/tool-gateway.ts:13–23 | Consultas GitHub hardcodeadas a agente; no se localiza operación declarativa de escritura documental en este gateway. Certificar destino autorizado y publicación idempotente por lote | Abierto |
 
+| CD-P021 | Alta | Limitación | engine/cognition/v2/rag.ts:64–88; engine/rag.ts:498–500 | Máximo 100 fuentes autorizadas por búsqueda preparada; selección jerárquica o consulta paginada con ranking global para corpus mayor | Abierto |
+| CD-P022 | Alta | Riesgo de escala | engine/rag.ts:533–590 | Filtro multifuente evita pgvector y acumula candidatos en memoria tras recorrer chunks; medir latencia/memoria y añadir filtro SQL autorizado | Abierto |
+| CD-P023 | Media | Defecto de observabilidad | engine/rag.ts:stats | Conteos limitados a 20.000 chunks sin indicador de aproximación en respuesta; conteo exacto o cobertura explícita | Abierto |
+| CD-P024 | Alta | Riesgo | engine/embeddings.ts:8–36; engine/rag.ts:230–240 | Clave global de fallback y modelo/base URL globales; certificar autorización de proveedor y versionado del espacio vectorial | Abierto |
+
 Referencias: docs/auditoria/MT01-tenant.md, MT02-ingesta-drive.md, MT03-extraccion-segmentacion.md y MT04-sops-gobernados.md. No se han ejecutado pruebas ni modificado el padre.
