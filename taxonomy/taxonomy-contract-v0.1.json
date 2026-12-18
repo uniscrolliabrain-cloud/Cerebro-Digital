@@ -1,0 +1,139 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "scope": "Archivo intelectual personal",
+  "levels": [
+    {
+      "level": 1,
+      "name": "Macrodominio",
+      "purpose": "Área amplia de conocimiento"
+    },
+    {
+      "level": 2,
+      "name": "Dominio",
+      "purpose": "Disciplina o campo de investigación"
+    },
+    {
+      "level": 3,
+      "name": "Subdominio",
+      "purpose": "Familia de temas"
+    },
+    {
+      "level": 4,
+      "name": "Tema",
+      "purpose": "Problema o objeto de estudio"
+    },
+    {
+      "level": 5,
+      "name": "Subtema",
+      "purpose": "Enfoque o línea conceptual"
+    },
+    {
+      "level": 6,
+      "name": "Núcleo conceptual",
+      "purpose": "Concepto, modelo o combinación específica"
+    }
+  ],
+  "invariants": [
+    "IDs opacos estables, etiquetas y rutas revisables",
+    "Un padre canónico por nodo salvo raíz; sin ciclos; nivel consecutivo y máximo seis",
+    "No inventar categorías para rellenar niveles: documentos pueden asignarse provisionalmente a profundidad menor",
+    "Un documento tiene una ubicación primaria y referencias secundarias; no duplicar original",
+    "Cambios de taxonomía mediante propuesta versionada, evidencia, aprobación y migración reversible",
+    "Conservar alias y rutas anteriores; jamás perder identidad de documentos",
+    "Las relaciones semánticas no son autoridad de ejecución"
+  ],
+  "nodeFields": [
+    "id",
+    "parentId",
+    "level",
+    "label",
+    "definition",
+    "aliases",
+    "status",
+    "evidenceRefs",
+    "revision"
+  ],
+  "documentAssignmentFields": [
+    "docId",
+    "sourceDigest",
+    "taxonomyRevision",
+    "primaryNodeId",
+    "secondaryNodeIds",
+    "rationale",
+    "evidenceRefs",
+    "confidence",
+    "status"
+  ],
+  "relationTypes": [
+    {
+      "id": "related_to",
+      "symmetric": true
+    },
+    {
+      "id": "contrasts_with",
+      "symmetric": true
+    },
+    {
+      "id": "combines_with",
+      "symmetric": true
+    },
+    {
+      "id": "derived_from",
+      "symmetric": false
+    },
+    {
+      "id": "extends",
+      "symmetric": false
+    },
+    {
+      "id": "precedes",
+      "symmetric": false
+    },
+    {
+      "id": "supports",
+      "symmetric": false
+    },
+    {
+      "id": "contradicts",
+      "symmetric": true
+    },
+    {
+      "id": "applies_to",
+      "symmetric": false
+    },
+    {
+      "id": "part_of",
+      "symmetric": false
+    },
+    {
+      "id": "inspired_by",
+      "symmetric": false
+    },
+    {
+      "id": "same_as",
+      "symmetric": true
+    }
+  ],
+  "relationFields": [
+    "id",
+    "from",
+    "to",
+    "type",
+    "evidenceRefs",
+    "rationale",
+    "confidence",
+    "status",
+    "revision"
+  ],
+  "workflow": [
+    "Inventario por títulos solo como hipótesis",
+    "Analizar muestra estratificada de 100 documentos y extraer conceptos con evidencia",
+    "Proponer taxonomía inicial y validar duplicados semánticos",
+    "Clasificar por lotes de 100 sin modificar original",
+    "Convergencia de categorías: fusionar/dividir/renombrar mediante migraciones",
+    "Revisar asignaciones ambiguas y muestreo de calidad",
+    "Publicar índice y árbol versionados"
+  ],
+  "publication": "No publicar originales o derivados sensibles sin autorización específica; repositorio de código público no implica publicación de datos privados de terceros."
+}
