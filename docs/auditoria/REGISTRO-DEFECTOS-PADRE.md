@@ -26,4 +26,6 @@ Base: agente@441c7eeb18f5cbd46720e36d6341377ae67b3b2b. Fecha: 2026-12-17. Actual
 | CD-P018 | Media | Limitación | packages/domain/src/ontology-instance-validation.ts:5–35 | Valida vocabulario, IDs y extremos dentro del lote, pero no invariantes de árbol (ciclos, padre único, profundidad). Reutilizar patrón de representation-ontology.ts y validar esquema documental específico | Abierto |
 | CD-P019 | Media | Riesgo de integración | engine/model-chain.ts, rama bulkhead/circuito final | El último proveedor puede ejecutarse aunque el circuito esté abierto o se alcance el bulkhead; confirmar semántica y probar límites de carga antes de procesamiento masivo | Abierto |
 
+| CD-P020 | Alta | Limitación | apps/server/src/code/tool-gateway.ts:13–23 | Consultas GitHub hardcodeadas a agente; no se localiza operación declarativa de escritura documental en este gateway. Certificar destino autorizado y publicación idempotente por lote | Abierto |
+
 Referencias: docs/auditoria/MT01-tenant.md, MT02-ingesta-drive.md, MT03-extraccion-segmentacion.md y MT04-sops-gobernados.md. No se han ejecutado pruebas ni modificado el padre.
