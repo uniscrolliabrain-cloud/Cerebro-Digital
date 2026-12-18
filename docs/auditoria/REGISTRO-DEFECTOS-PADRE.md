@@ -22,4 +22,8 @@ Base: agente@441c7eeb18f5cbd46720e36d6341377ae67b3b2b. Fecha: 2026-12-17. Actual
 | CD-P015 | Alta | Riesgo estático | execution/tool-executors.ts:186–192 | Prefijo idem no demuestra deduplicación del proveedor; certificar claims y coste ante reanudación | Abierto |
 | CD-P016 | Media | Limitación | threads-routes.ts:208 | Tope 1000 mensajes nativos; no reutilizar como archivo de conversaciones externas extensas | Abierto |
 
+| CD-P017 | Alta | Limitación | apps/server/src/engine/cognition/v2/graph.ts:32–92 | Proyección de vecinos limitada a profundidad 3 y 50 nodos, solo verifica derived_from; no sirve como navegador completo de taxonomía de 6 niveles ni de relaciones semánticas. Añadir proyección paginada autorizada o conservar navegación en índice del hijo | Abierto |
+| CD-P018 | Media | Limitación | packages/domain/src/ontology-instance-validation.ts:5–35 | Valida vocabulario, IDs y extremos dentro del lote, pero no invariantes de árbol (ciclos, padre único, profundidad). Reutilizar patrón de representation-ontology.ts y validar esquema documental específico | Abierto |
+| CD-P019 | Media | Riesgo de integración | engine/model-chain.ts, rama bulkhead/circuito final | El último proveedor puede ejecutarse aunque el circuito esté abierto o se alcance el bulkhead; confirmar semántica y probar límites de carga antes de procesamiento masivo | Abierto |
+
 Referencias: docs/auditoria/MT01-tenant.md, MT02-ingesta-drive.md, MT03-extraccion-segmentacion.md y MT04-sops-gobernados.md. No se han ejecutado pruebas ni modificado el padre.
